@@ -1,0 +1,3 @@
+phase,observed_seed,observed_fits,observed_fit_total_seconds,observed_model_fit_seconds,proposed_new_seeds,proposed_new_fits,projected_fit_total_seconds,status
+diagnostic,1103,7,165.030351500027,148.336242999998,4,28,660.121406000108,projection_only_not_executed
+refit,1103,7,350.181488099974,316.649338899995,4,28,1400.72595239989,projection_only_not_executed
