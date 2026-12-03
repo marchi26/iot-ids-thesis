@@ -11,3 +11,7 @@ test_overlap_errors.py text eol=lf
 build_overlap_paper.py text eol=lf
 test_overlap_paper.py text eol=lf
 verify_overlap_paper.py text eol=lf
+run_rf_robustness.py text eol=lf
+test_rf_robustness.py text eol=lf
+analyze_rf_robustness.py text eol=lf
+test_rf_robustness_analysis.py text eol=lf
