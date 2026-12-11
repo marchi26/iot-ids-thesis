@@ -15,3 +15,5 @@ run_rf_robustness.py text eol=lf
 test_rf_robustness.py text eol=lf
 analyze_rf_robustness.py text eol=lf
 test_rf_robustness_analysis.py text eol=lf
+build_overlap_revision.py text eol=lf
+test_overlap_revision.py text eol=lf

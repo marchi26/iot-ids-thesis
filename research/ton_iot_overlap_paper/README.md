@@ -1,11 +1,20 @@
 # SPLIT-03: fixed-test overlap case study
 
-English working paper for supervisor review, prepared from the approved SPLIT-02 pilot and subsequent descriptive error analysis. No additional models are trained. Historical research artifacts and the deposited thesis are not edited.
+English manuscript based on the approved SPLIT-02 pilot, its descriptive error analysis and the completed 56-fit RF seed check. The revision integrates existing results without new training. Historical research artifacts and the deposited thesis are unchanged.
 
-## Read the submission
+## Current submission: 11 December 2026
+
+- [Revised six-page paper (PDF)](revision/results/paper.pdf) and [editable Markdown](revision/results/paper.md).
+- [RF seed comparison table](revision/results/rf_seed_comparisons.csv): four new seeds, with pilot seed 1103 shown separately.
+- [Revision manifest](revision/results/manifest.json) and [verification record](revision/results/verification.json).
+- [Completed RF campaign and analysis](rf_robustness/README.md).
+
+Table 2 and section 7 integrate the completed RF check. All seeds share the same fixed test; their variation is not independent test replication. The new-seed summaries are separate from summaries including the pilot. The original paper figures and pilot tables are retained without changing their values.
+
+## Historical first submission
 
 - [Six-page paper (PDF)](results/paper.pdf) and [editable Markdown](results/paper.md).
-- [RF robustness proposal](results/robustness_protocol.md), pending approval; not an executed experiment.
+- [Original RF robustness proposal](results/robustness_protocol.md), preserved as submitted. The subsequent approved 56 fits are now complete; this historical proposal is not the current execution status.
 - [Summary table](results/summary_table.csv), retaining all five C controls.
 - [Figure 1](results/figure_1_contrasts.png) and [Figure 2](results/figure_2_class_contributions.png).
 - [Build manifest](results/manifest.json) and [verification record](results/verification.json).
@@ -31,7 +40,20 @@ python3.11 -m venv .venv
 
 The commands below use `python` from that environment. Activation is optional if its full executable path is used. The raw dataset and model files are not needed to regenerate this paper: the recorded predictions and result CSVs are its inputs.
 
-## Rebuild without overwriting the submission
+## Rebuild the current revision without new fits
+
+```text
+python scripts/test_overlap_revision.py
+python scripts/analyze_rf_robustness.py --output build/split03-rf-reanalysis
+python scripts/build_overlap_revision.py --output build/split03-revised-paper
+python scripts/build_overlap_revision.py --output build/split03-revised-paper --verify-rf-replay build/split03-rf-reanalysis
+```
+
+Use fresh output directories. Reanalysis recalculates 140 saved metric sets for 70 RF fits (56 new and 14 pilot) from saved predictions; it does not train models. The revision verifier compares all RF analysis outputs with the delivered analysis, checks contrasts and separate seed summaries, runs the five revision tests and rebuilds the revised paper byte for byte in the recorded environment. Edit `revision/paper.template.md` to revise the current manuscript. Its compact RF table is derived from the verified analysis CSVs, not entered manually.
+
+The revision has its own output directory because the campaign manifest protects the first paper's artifacts. Their historical hashes and execution provenance are preserved. The new manifest records the actual execution commit and uncommitted changes present during generation; the later delivery commit does not replace that execution SHA.
+
+## Rebuild the historical first submission
 
 ```text
 python scripts/test_overlap_paper.py
@@ -55,4 +77,4 @@ The verifier recomputes all 56 saved pilot metric sets from predictions, checks 
 | robustness_protocol.md | robustness.template.md plus measured timing projection; proposed work only |
 | manifest.json; verification.json | execution provenance, input/output hashes, checks and actual test outputs |
 
-Figure intervals remain conditional on the original models and test; C-control spread is not a confidence interval. The rare-class decomposition is explicitly subsequent descriptive analysis. No new random/group-disjoint experiment, publication submission or approval is implied. Deliver this package through a new Draft PR after review; creating commits, pushing and posting to Trello are separate actions.
+Figure intervals remain conditional on the original models and test; C-control spread is not a confidence interval. The rare-class decomposition is explicitly subsequent descriptive analysis. No random/group-disjoint experiment, publication submission or approval is implied. The current revision updates Draft PR #2; the historical proposal and outputs remain available for provenance.
