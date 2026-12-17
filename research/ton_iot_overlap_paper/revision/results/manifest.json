@@ -1,9 +1,9 @@
 {
   "stage": "SPLIT-03 manuscript revision integrating completed RF robustness",
   "training_executed": false,
-  "generated_at_utc": "2026-12-11T16:45:30.843534+00:00",
-  "execution_commit": "1b3d50640c746c9731a6008a71f510930dbf6c71",
-  "working_tree_status": "M research/ton_iot_overlap_paper/README.md\n M scripts/.gitattributes\n?? research/ton_iot_overlap_paper/revision/\n?? scripts/build_overlap_revision.py\n?? scripts/test_overlap_revision.py",
+  "generated_at_utc": "2026-12-13T11:48:47.842286+00:00",
+  "execution_commit": "cfd96ab3c89ccaa90e3ebffabfd3a57ee98b2309",
+  "working_tree_status": "M research/ton_iot_overlap_paper/revision/paper.template.md\n M scripts/build_overlap_revision.py",
   "branch": "codex/split-03-paper",
   "packages": {
     "numpy": "2.4.6",
@@ -15,11 +15,20 @@
     "research/ton_iot_overlap_paper/rf_robustness/analysis/metrics.csv": "2c9cfdd7cc412a8170de92007ee8cf7d65dd1d74bcb8beddc1620e2fd31e7bbb",
     "research/ton_iot_overlap_paper/rf_robustness/analysis/primary_comparisons.csv": "21d7c1cfcfa0fa9af6e91174bbf2f08cce92d5a6c5323842dce7983b2a335edc",
     "research/ton_iot_overlap_paper/rf_robustness/analysis/seed_summary.csv": "d13c99bdc54d1743db85e9ddea8f3071f493b6105afecc0b15f2f6b19e183120",
+    "research/ton_iot_overlap_paper/rf_robustness/analysis/class_decomposition.csv": "e708e7c926e86c727043e64446aba548ff1e490eb7a6deddc52a1dcb90e0c181",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1601__refit__fixed_A/predictions.csv.gz": "1db0e6e865771941db6ac2664933a5b9828e89a4784671037d9da0d211a0b9b3",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1601__refit__fixed_B/predictions.csv.gz": "d9ddb486acdc3d285897656862aa09e054000c46a0707df2b3bad1899cb4fae0",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1607__refit__fixed_A/predictions.csv.gz": "c49df0093fd52c2ee2bb9f90c3a028b7500693220e1f01f5b09856209a565f50",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1607__refit__fixed_B/predictions.csv.gz": "f3937d8823faea5842101acc9d3ecd8f98cbb2e0a2279b8e6332abebfb4e7ef0",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1609__refit__fixed_A/predictions.csv.gz": "2babc8354a3eb413e614340e892ef9ddca0f536d3bf0187b7c71748af975fcc8",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1609__refit__fixed_B/predictions.csv.gz": "1b06db8c3d9e1e0a69eb698c45169c0d7099a752a555b9c6c6d8178a615ca114",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1613__refit__fixed_A/predictions.csv.gz": "f6f33e7a5c3c009440eda2506b05ec1d12be897d7c74489a6f8d922e76934063",
+    "research/ton_iot_overlap_paper/rf_robustness/results/fits/seed_1613__refit__fixed_B/predictions.csv.gz": "88b2602d43d677fe465f3ba5baa29df1c8ced6ca65f2169647f2d181c4cde3f7",
     "research/ton_iot_overlap_paper/rf_robustness/results/manifest.json": "3b3341f64f7387d9f9a1017911ecaa2d8fb7589431741aaed517c1f34992785d",
     "research/ton_iot_overlap_paper/rf_robustness/analysis/manifest.json": "98a1bccce9407960d465ebfd8650698dd9a13b675cde2b1fffb2c71b440cb661",
     "research/ton_iot_overlap_paper/results/manifest.json": "b25bfe35cd2cc17434672ee45a72caaedf15a00068191269afaa8dd03cf27f55",
-    "research/ton_iot_overlap_paper/revision/paper.template.md": "8bedb39a305eced9639174d85f0a2ceada0c8c57f559161bb08ea77a86aeb29d",
-    "scripts/build_overlap_revision.py": "ec74aee2f3f2e083f027176cfb588ced70b1a4f275fc45ee2e0b130074aaa439",
+    "research/ton_iot_overlap_paper/revision/paper.template.md": "fc68dfbbad377f38faadb6d24b53d1f2110f7022a2db735123aae1fecd57792c",
+    "scripts/build_overlap_revision.py": "78d81d36a0925caba9a40b70102b575e879e107396a9ce91a3317df973835b28",
     "scripts/build_overlap_paper.py": "141bea07b5090c6c78d6278a2cf68a084a562275b4ebc36156bc1a6d03e132e3",
     "scripts/test_overlap_revision.py": "4599a3f0cdfb65b86cf1dec5308b8e538aaf5fee72bc494371ea986298801837",
     "research/ton_iot_overlap_paper/results/summary_table.csv": "1c66ab1320f76b8fae17e46426336270a76055f006174717bd53d86d505a4492",
@@ -29,8 +38,8 @@
     "research/ton_iot_overlap_paper/results/figure_2_class_contributions.png": "09b22accb76f948a842a3d7d7559cbe3b8e6561119b12ae5e1a213858549eb74"
   },
   "text_inputs_sha256_lf": {
-    "research/ton_iot_overlap_paper/revision/paper.template.md": "8bedb39a305eced9639174d85f0a2ceada0c8c57f559161bb08ea77a86aeb29d",
-    "scripts/build_overlap_revision.py": "ec74aee2f3f2e083f027176cfb588ced70b1a4f275fc45ee2e0b130074aaa439",
+    "research/ton_iot_overlap_paper/revision/paper.template.md": "fc68dfbbad377f38faadb6d24b53d1f2110f7022a2db735123aae1fecd57792c",
+    "scripts/build_overlap_revision.py": "78d81d36a0925caba9a40b70102b575e879e107396a9ce91a3317df973835b28",
     "scripts/build_overlap_paper.py": "141bea07b5090c6c78d6278a2cf68a084a562275b4ebc36156bc1a6d03e132e3",
     "scripts/test_overlap_revision.py": "4599a3f0cdfb65b86cf1dec5308b8e538aaf5fee72bc494371ea986298801837"
   },
@@ -40,6 +49,12 @@
     "pdf_pages": 6,
     "seed_rows": 5,
     "C_controls_per_seed": 5,
+    "exposed_three_class_share_percent_by_new_seed": {
+      "1601": 98.06998515211332,
+      "1607": 98.0065341293247,
+      "1609": 98.06998515211332,
+      "1613": 98.0065341293247
+    },
     "contrasts_and_separate_seed_summaries": "PASS",
     "original_pilot_figures_retained": true
   },
@@ -48,8 +63,8 @@
     "contrast_plot_data.csv": "431fd1b920ece4a28c23dcea5a365dccc237e6032da476e86b713b2572bc12ac",
     "figure_1_contrasts.png": "3ce0d52a67d4a98e9660ee10c764baa9227a7c0174457da2dcbeefb30c7faa71",
     "figure_2_class_contributions.png": "09b22accb76f948a842a3d7d7559cbe3b8e6561119b12ae5e1a213858549eb74",
-    "paper.md": "7d083fe74383a186ddd86aea90671747a563d177ab34b795e43daae6ab68df98",
-    "paper.pdf": "357f128cc21095cb299b7ca59e3720c2ae0c7b434df084e9ae0ddcabb5015f91",
+    "paper.md": "26f27b24cb0e37845cebfb3a74005991907ade2ce2c31114c7f289f2fc8c4cb6",
+    "paper.pdf": "67f1c9504e672af0dae9b2ea4db3e9803655e5fc7af7eddfc5911f19bc457032",
     "rf_seed_comparisons.csv": "a3846d1ad5d47b0b8f55ade7d6dc287954b8ae4f24d661439f04b38ede81bf21",
     "summary_table.csv": "1c66ab1320f76b8fae17e46426336270a76055f006174717bd53d86d505a4492"
   }

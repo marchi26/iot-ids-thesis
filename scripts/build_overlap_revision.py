@@ -94,6 +94,38 @@ def revision_values(metrics, primary, summary, campaign):
     return compact, values
 
 
+def exposed_class_share(predictions, saved):
+    a, b = predictions
+    identity = ["row_id", "group_id", "y_true", "exposed_to_A"]
+    require(len(a) == 42209 and a.row_id.is_unique and a[identity].equals(b[identity]),
+            "A/B test rows do not match")
+    require(a.exposed_to_A.dtype == bool and a.exposed_to_A.sum() == 6963,
+            "Unexpected exposed test set")
+    classes = sorted(a.y_true.unique())
+    supports = {"injection": (10, 7), "ddos": (5, 5), "mitm": (2, 2)}
+    exposed_a, exposed_b = a[a.exposed_to_A], b[b.exposed_to_A]
+    require(len(classes) == 10 and set(exposed_a.y_true) == set(classes), "Unexpected class coverage")
+    for label, support in supports.items():
+        rows = exposed_a[exposed_a.y_true == label]
+        require((len(rows), rows.group_id.nunique()) == support, f"Unexpected support for {label}")
+
+    def class_f1(frame, label):
+        actual = frame.y_true == label
+        predicted = frame.y_pred == label
+        return 2 * (actual & predicted).sum() / (actual.sum() + predicted.sum())
+
+    contributions = {label: 100 * (class_f1(exposed_b, label) - class_f1(exposed_a, label)) / len(classes)
+                     for label in classes}
+    net = sum(contributions.values())
+    three_class = sum(contributions[label] for label in supports)
+    require(net < 0 and three_class < 0, "Expected a net exposed decrease")
+    share = 100 * three_class / net
+    require(np.allclose([net, three_class, share],
+                        [saved.net_macro_f1_delta_pp, saved.three_class_contribution_pp, saved.signed_ratio_percent],
+                        atol=1e-10, rtol=0), "Exposed class decomposition differs from saved analysis")
+    return share
+
+
 def build(output):
     output = output.resolve()
     require(not output.exists(), "Use a fresh output directory; do not overwrite delivered artifacts")
@@ -103,6 +135,19 @@ def build(output):
     rf_snapshot = snapshot(CAMPAIGN.parent)
     paths = [ANALYSIS / name for name in ("metrics.csv", "primary_comparisons.csv", "seed_summary.csv")]
     compact, values = revision_values(*(pd.read_csv(p) for p in paths), campaign)
+    decomposition_path = ANALYSIS / "class_decomposition.csv"
+    decomposition = pd.read_csv(decomposition_path)
+    paths.append(decomposition_path)
+    shares = {}
+    for seed in SEEDS:
+        prediction_paths = [CAMPAIGN / "fits" / f"seed_{seed}__refit__fixed_{pool}" / "predictions.csv.gz"
+                            for pool in ("A", "B")]
+        paths.extend(prediction_paths)
+        shares[str(seed)] = exposed_class_share(
+            [pd.read_csv(path, usecols=["row_id", "group_id", "y_true", "y_pred", "exposed_to_A"])
+             for path in prediction_paths],
+            select_one(decomposition, seed=seed, subgroup="exposed", contrast="B_minus_A"))
+    values.update(exposed_share_min=f"{min(shares.values()):.2f}", exposed_share_max=f"{max(shares.values()):.2f}")
     template = REVISION / "paper.template.md"
     manuscript = render_template(template.read_text(encoding="utf-8"), values)
     require("All seeds share the same test" in manuscript and "not independent test replication" in manuscript,
@@ -130,6 +175,7 @@ def build(output):
                                  for p in paths if p.suffix in (".md", ".py")},
         "historical_files_unchanged": True, "rf_artifacts_unchanged": True,
         "checks": {"pdf_pages": pages, "seed_rows": len(compact), "C_controls_per_seed": 5,
+                   "exposed_three_class_share_percent_by_new_seed": shares,
                    "contrasts_and_separate_seed_summaries": "PASS", "original_pilot_figures_retained": True},
         "artifacts_sha256": snapshot(output)})
     print(f"PASS: {pages} pages; four new RF seeds and separate pilot; no new fits. {output}")

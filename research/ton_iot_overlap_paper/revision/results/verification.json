@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "training_executed": false,
-  "finished_at_utc": "2026-12-11T16:45:50.756079+00:00",
-  "paper_manifest_sha256": "f5bc9cedc9f3461d24eacbb6e55127e83fefcad1c9e34b657220e695d144cc90",
-  "verifier_sha256": "ec74aee2f3f2e083f027176cfb588ced70b1a4f275fc45ee2e0b130074aaa439",
+  "finished_at_utc": "2026-12-13T11:49:01.069453+00:00",
+  "paper_manifest_sha256": "d6ca12b4b0e8f0b6e1c8ad875f05881a7cf8fd2f342cdf6063f92be2a6977410",
+  "verifier_sha256": "78d81d36a0925caba9a40b70102b575e879e107396a9ce91a3317df973835b28",
   "rf_reanalysis_manifest_sha256": "f8c5d3b596b58c03781775db561f8cc029ed8377e58d948ea461842c2ac69f97",
   "rf_prediction_checks": {
     "fit_artifacts_checked": 70,
@@ -61,7 +61,7 @@
   ],
   "revision_tests": {
     "exit_code": 0,
-    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.247s\n\nOK\n",
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.215s\n\nOK\n",
     "source_sha256": "4599a3f0cdfb65b86cf1dec5308b8e538aaf5fee72bc494371ea986298801837"
   },
   "rf_analysis_rebuilt_byte_identical": [

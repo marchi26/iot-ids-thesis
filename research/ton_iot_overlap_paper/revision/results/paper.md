@@ -113,7 +113,9 @@ Table 2. Macro-F1 differences in percentage points. C denotes the mean of all fi
 
 For the four new seeds, exposed B-A averages -16.6748 points (sample SD 0.4034); B-mean(C) averages -16.5231 (SD 0.0785), with range [-16.5911, -16.4550]. Both contrasts remain negative in all four seeds. Full-test B-A changes sign, as does B-mean(C), ranging [-0.2585, +0.0346]. Including pilot 1103 gives exposed means -16.7447 and -16.5087, respectively; this five-seed summary is distinct from the four new seeds.
 
-All seeds share the same test and exposed membership. Their dispersion is not a confidence interval or evidence from independent datasets. The observed direction persists under these RF seeds, but rare-class scarcity, retained label conflicts and B's diagnostic use of test features remain. C matches counts, not every distributional difference. No temporal/device generalisation, random/group-disjoint comparison or new bootstrap is claimed.
+Across the four new seeds, injection, ddos and mitm account arithmetically for 98.01-98.07% of the net exposed B-A Macro-F1 decrease, despite supports of only 10, 5 and 2 rows (7, 5 and 2 groups), respectively.
+
+All seeds share the same test and exposed membership. Their dispersion is not a confidence interval or evidence from independent datasets. Retained label conflicts and B's diagnostic use of test features remain limitations. C matches counts, not every distributional difference. No temporal/device generalisation, random/group-disjoint comparison or new bootstrap is claimed.
 
 The companion revision retains pilot figures and includes per-seed tables, verified predictions and hashes. The 56 new fits completed without warnings; measured campaign time including preflight was 36.35 minutes. Updating this manuscript adds no fits and leaves the original paper, pilot and thesis artifacts unchanged.
 
