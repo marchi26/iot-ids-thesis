@@ -1,0 +1,6 @@
+# Presentation dependencies; the approved audit environment remains unchanged.
+numpy==2.4.6
+pandas==3.0.3
+matplotlib==3.11.0
+reportlab==4.4.10
+pypdf==6.4.0

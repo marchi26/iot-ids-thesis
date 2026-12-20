@@ -1,0 +1,4 @@
+*.md text eol=lf
+results/** -text
+results/*.pdf binary
+results/*.png binary

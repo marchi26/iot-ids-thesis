@@ -1,0 +1,40 @@
+{
+  "seed": 1601,
+  "phase": "refit",
+  "configuration": "fixed_C_809",
+  "model": "random_forest",
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 1601,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "train_rows": 152502,
+  "evaluation_rows": 42209,
+  "encoded_features": 121,
+  "timings": {
+    "preprocessing_fit_seconds": 1.4999580999974569,
+    "model_fit_seconds": 32.99695040000006,
+    "evaluation_transform_seconds": 0.23336299999937182,
+    "inference_seconds": 0.9580249999999069,
+    "fit_total_seconds": 36.332766299998184
+  },
+  "warnings": [],
+  "preprocessing_sha256": "b42d489c36cbe4a8a3b1b4d6c4e2bf127b1ce512201ffc0d5c4acc8a3279d5ef",
+  "predictions_sha256": "457b7c04bc33a08eda3d4848b7b6b933a750902acbee74ae60a2380c41c781f0"
+}

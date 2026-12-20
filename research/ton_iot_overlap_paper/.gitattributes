@@ -1,0 +1,7 @@
+*.md text eol=lf
+*.txt text eol=lf
+results/*.md text eol=lf
+results/*.json -text
+results/*.csv -text
+results/*.png binary
+results/*.pdf binary

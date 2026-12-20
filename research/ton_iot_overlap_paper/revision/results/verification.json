@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "training_executed": false,
+  "finished_at_utc": "2026-12-13T11:49:01.069453+00:00",
+  "paper_manifest_sha256": "d6ca12b4b0e8f0b6e1c8ad875f05881a7cf8fd2f342cdf6063f92be2a6977410",
+  "verifier_sha256": "78d81d36a0925caba9a40b70102b575e879e107396a9ce91a3317df973835b28",
+  "rf_reanalysis_manifest_sha256": "f8c5d3b596b58c03781775db561f8cc029ed8377e58d948ea461842c2ac69f97",
+  "rf_prediction_checks": {
+    "fit_artifacts_checked": 70,
+    "new_fits": 56,
+    "historical_fits": 14,
+    "metric_sets_independently_recomputed": 140,
+    "paired_test_files": 35,
+    "historical_files_unchanged": true,
+    "campaign_files_unchanged": true,
+    "transition_supports_and_class_contributions": "PASS"
+  },
+  "synthetic_tests": [
+    {
+      "script": "test_rf_robustness.py",
+      "source_sha256": "48e835ab1002254a286a02619d1691b2b72245b168f71a375ce22cd2204b1e31",
+      "exit_code": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.018s\n\nOK\n"
+    },
+    {
+      "script": "test_rf_robustness_analysis.py",
+      "source_sha256": "601e600eb1effe238673fd64f80bbb3ea51828b8775dbef80196c320430467a9",
+      "exit_code": 0,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.223s\n\nOK\n"
+    },
+    {
+      "script": "test_overlap_partitions.py",
+      "source_sha256": "4edb5ccff90d4c57121b0acdd60a92e3d44ad1e7cb9d6533d2e695371e6805cd",
+      "exit_code": 0,
+      "output": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.303s\n\nOK\n"
+    },
+    {
+      "script": "test_overlap_pilot.py",
+      "source_sha256": "3be42d152c1aaf3a85a7b9f799b1c8781595b6e17b8e6b6b49a90d5f0def82ce",
+      "exit_code": 0,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.150s\n\nOK\n"
+    },
+    {
+      "script": "test_overlap_analysis.py",
+      "source_sha256": "f0a8fb47b00d9299db33b9f0e845c57352f708279863686fbb95edeec74804ec",
+      "exit_code": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.030s\n\nOK\n"
+    },
+    {
+      "script": "test_overlap_errors.py",
+      "source_sha256": "52a337e830faa56a079463d55f8511f0ec826bfba231a3074b83e94c3609e696",
+      "exit_code": 0,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.179s\n\nOK\n"
+    },
+    {
+      "script": "test_overlap_paper.py",
+      "source_sha256": "ebaeb58ebc97c2ebe62c2ada15fbcaf64e19ea28be5642066b70fbd099190ac7",
+      "exit_code": 0,
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 3.028s\n\nOK\n"
+    }
+  ],
+  "revision_tests": {
+    "exit_code": 0,
+    "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.215s\n\nOK\n",
+    "source_sha256": "4599a3f0cdfb65b86cf1dec5308b8e538aaf5fee72bc494371ea986298801837"
+  },
+  "rf_analysis_rebuilt_byte_identical": [
+    "class_contrasts.csv",
+    "class_decomposition.csv",
+    "confusion_matrices.csv",
+    "contrasts.csv",
+    "error_transitions.csv",
+    "metrics.csv",
+    "per_class_metrics.csv",
+    "prediction_transitions.csv",
+    "primary_comparisons.csv",
+    "report.md",
+    "seed_summary.csv",
+    "timings.csv"
+  ],
+  "paper_rebuilt_byte_identical": [
+    "class_contribution_plot_data.csv",
+    "contrast_plot_data.csv",
+    "figure_1_contrasts.png",
+    "figure_2_class_contributions.png",
+    "paper.md",
+    "paper.pdf",
+    "rf_seed_comparisons.csv",
+    "summary_table.csv"
+  ],
+  "historical_and_rf_artifacts_unchanged": true
+}
